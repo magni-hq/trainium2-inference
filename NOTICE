@@ -1,0 +1,6 @@
+trainium2-inference
+Copyright 2026 Magni
+
+Portions of kernels/attn_block_tkg_*.py and overlay/trn_nki_overlay/ quote or adapt code from the NKI kernel library
+(nkilib) that ships with AWS Neuron SDK 2.34.0, Copyright Amazon.com, Inc. or its affiliates, licensed under the Apache
+License, Version 2.0. Changes: the K-cache load and transpose path in the decode attention kernel is replaced.
