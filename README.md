@@ -41,7 +41,7 @@ Output tokens/s match because the request rate was fixed. Maximum throughput wit
 
 ## Limits
 
-- **The kernel gains do not reach serving yet.** In full-model serving, the FP8 kernel raised median time per output token by about 31% compared with the stock FP8 kernel. The BF16 kernel made no measurable difference. Most requests had under 2048 tokens of context, outside the range where these kernels win.
+- **The kernel gains do not reach serving yet.** In full-model serving (`results/serving-kernels.csv`, 4 runs each, conversational load), the FP8 attention kernel raised median time per output token from 28.05 ms (stock attention, FP8 KV cache) to 36.70 ms, +31%. On the short-prompt high-rate load it was +1.5% (302.6 to 307.1 ms). The stock FP8 KV cache itself was 2% slower than BF16 on the conversational load (28.05 vs 27.50 ms) and 2.2x slower under overload (302.6 vs 140.4 ms), while its p99 time to first token on the conversational load was lower (0.50 vs 6.35 s). Most requests had under 2048 tokens of context, outside the range where these kernels win.
 - **No gain under overload.** On a short-prompt, high-rate load, both configurations were saturated and performed the same.
 - **Shared host.** Up to 16 servers shared one host CPU, which added noise to the serving runs.
 - **The request trace is not included yet,** so the serving table can't be reproduced exactly from this repository.
@@ -89,7 +89,7 @@ serving/serve_stock.sh        # baseline
 serving/serve_buckets.sh      # with decode context-length buckets
 ```
 
-The first start compiles the model and can take a long time. With compiled files cached, starts took 11 to 37 minutes, depending on how many servers were starting at once.
+The first start compiles the model and can take a long time. Start times with cached compiled files depend on how many servers start at once on the same host; they are not published as rows yet.
 
 ## Contents
 
@@ -100,6 +100,7 @@ The first start compiles the model and can take a long time. With compiled files
 | `serving/` | Server launch scripts |
 | `results/microbench/` | All 1,581 on-chip kernel measurements, including kernels not yet published here |
 | `results/serving.csv` | Every stock and bucketed serving run |
+| `results/serving-kernels.csv` | Serving runs with the FP8 attention kernel and its stock FP8 and BF16 baselines |
 
 ## License
 
