@@ -41,7 +41,7 @@ Output tokens/s match because the request rate was fixed. Maximum throughput wit
 
 ### 3. Buckets and a larger KV cache: 23% to 37% more output under heavy load
 
-This adds a second existing setting to section 2: `VLLM_NEURON_KV_GMU_BUDGET_CAP_FRACTION=0.40` (default about 0.30). It raises the KV cache from 6,029 to 8,039 blocks of 32 tokens (192,928 to 257,248 tokens).
+This adds a larger KV cache to section 2: the launcher (`serving/serve_combined.sh`) sets 8,039 KV blocks of 32 tokens instead of stock's 6,029 (257,248 instead of 192,928 tokens), which is 0.40 of the KV memory budget instead of about 0.30. The run also set `VLLM_NEURON_KV_GMU_BUDGET_CAP_FRACTION=0.40`, but vLLM Neuron 0.32 logs it as an unknown environment variable; the block count comes from `--num-gpu-blocks-override`.
 
 8 servers per configuration, one chip each, on the same host at the same time, conversational load at a fixed fraction of the rate stock can serve. Goodput counts output tokens from requests that met both targets: time to first token ≤ 10 s and time per output token ≤ 100 ms.
 
@@ -75,7 +75,8 @@ The combined servers were also started with `VLLM_SITE_SHM_BUSY_LOOP_S=0`, meant
 - **The kernel gains do not reach serving yet.** In full-model serving (`results/serving-kernels.csv`, 4 runs each, conversational load), the FP8 attention kernel raised median time per output token from 28.05 ms (stock attention, FP8 KV cache) to 36.70 ms, +31%. On the short-prompt high-rate load it was +1.5% (302.6 to 307.1 ms). The stock FP8 KV cache itself was 2% slower than BF16 on the conversational load (28.05 vs 27.50 ms) and 2.2x slower under overload (302.6 vs 140.4 ms), while its p99 time to first token on the conversational load was lower (0.50 vs 6.35 s). Most requests had under 2048 tokens of context, outside the range where these kernels win.
 - **Short-prompt overload.** On a short-prompt, high-rate load, stock and buckets were both saturated and performed the same. The overload gain in section 3 is on the conversational load.
 - **The host CPU is shared.** 16 servers share one host's 192 vCPUs. During the section 3 runs the host was 80% to 87% busy, with a 1-minute load average of 203 to 237. This is a limit on all 16 chips at once and adds noise to every serving run.
-- **The request trace is not included yet,** so the serving table can't be reproduced exactly from this repository.
+- **Prompt text differs.** The trace gives token counts only. Our prompts were cut from NarrativeQA document text, which we do not redistribute; any plain-text corpus gives the same prompt and output lengths, since each conversational request gets unique text and generation ignores end-of-sequence. Only incidental prefix-cache hits can differ.
+- **Trace license.** `traces/week_conversational_k1.jsonl` is derived from the Azure LLM inference trace 2023 (CC-BY-4.0, see `NOTICE`). We read the license from the repository's LICENSE file; we did not find separate terms for this file.
 
 ## Reproduce
 
@@ -136,13 +137,53 @@ kill $SERVER
 
 The first start compiles the model and can take a long time. Start times with cached compiled files depend on how many servers start at once on the same host; they are not published as rows yet.
 
+### Reproduce section 3 (16 chips)
+
+Section 3 ran 8 stock servers on chips 0-7 and 8 combined servers on chips 8-15, on one `trn2.48xlarge` at the same time. Each server had its own replay client, all sending the same trace. Chip `k` is NeuronCores `8k` to `8k+7`.
+
+The request trace is `traces/week_conversational_k1.jsonl` (19,366 requests, sha256 `b52e2afd981736a15d38c4789475d4934f1b9e299caf15583888ac1fe5caa37a`). `python3 scripts/make_trace.py` rebuilds it from the public Azure CSV and checks the sha256.
+
+In the vLLM Neuron environment activated in Serve above:
+
+```bash
+ulimit -n 65536                      # 16 replay clients open many sockets
+for k in $(seq 0 15); do
+  script=serving/serve_stock.sh; [ $k -ge 8 ] && script=serving/serve_combined.sh
+  CORES=$((8*k))-$((8*k+7)) PORT=$((8100+k)) $script > serve-$k.log 2>&1 &
+done
+for k in $(seq 0 15); do until curl -sf localhost:$((8100+k))/health > /dev/null; do sleep 10; done; done
+```
+
+Then, for each load step `S` in 0.4, 0.6 and 0.8 (one step at a time, 36 minutes each), start one replay client per server. `TOKENIZER` is a local Qwen3-8B directory and `CORPUS` any large plain-text file (see Limits). The replay needs `aiohttp` and `transformers`.
+
+```bash
+S=0.4
+for k in $(seq 0 15); do
+  python3 scripts/replay.py --trace traces/week_conversational_k1.jsonl --port $((8100+k)) \
+    --model Qwen/Qwen3-8B --tokenizer "$TOKENIZER" --corpus "$CORPUS" --out out/$S/chip$k \
+    --speedup $S --minutes 36 --window-id combo --seed 0 --slo-ttft-ms 10000 --slo-tpot-ms 100 &
+done
+wait
+```
+
+Each client writes `out/$S/chip$k/summary.json`. A configuration's output and goodput tokens/s are the sums of `out_tok_s` and `goodput_tok_s` over its 8 servers. `schedule_sha256` in each summary (also printed by `--dry-run`) should be:
+
+| Load | Requests per server | schedule_sha256 |
+|---|---|---|
+| 0.4 | 4,251 | `1b5c432984c1fb5e65cc1dbc35008612a318ce14c9ac2a4d5e5ad15badec9993` |
+| 0.6 | 6,532 | `f101f129c82118ac43e2fd92fa634baf7a5eae445ac89097cd111d6b360318f2` |
+| 0.8 | 9,557 | `022dc6e1dbf84f92d316a062a9a9b9ae9d79d42ff1dd6aea1f87abcc929aea53` |
+
 ## Contents
 
 | Path | What it is |
 |---|---|
 | `kernels/` | New kernels, their `*_stock` baselines, and the simulate, compile and benchmark tools |
 | `overlay/` | Patches the kernels into vLLM Neuron at import time |
-| `serving/` | Server launch scripts |
+| `serving/` | Server launch scripts: `serve_stock.sh`, `serve_buckets.sh` (section 2), `serve_combined.sh` (section 3) |
+| `scripts/replay.py` | Replays a request trace against a server and writes per-request rows and a summary |
+| `scripts/make_trace.py` | Rebuilds the section 3 trace from the public Azure CSV |
+| `traces/` | The section 3 request trace (timestamps and token counts only) |
 | `results/microbench/` | All 1,581 on-chip kernel measurements, including kernels not yet published here |
 | `results/serving.csv` | Every stock and bucketed serving run |
 | `results/serving-combined.csv` | Section 3: stock against buckets + KV 0.40, per load step |

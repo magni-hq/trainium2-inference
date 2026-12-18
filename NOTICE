@@ -4,3 +4,9 @@ Copyright 2026 Magni
 Portions of kernels/attn_block_tkg_*.py and overlay/trn_nki_overlay/ quote or adapt code from the NKI kernel library
 (nkilib) that ships with AWS Neuron SDK 2.34.0, Copyright Amazon.com, Inc. or its affiliates, licensed under the Apache
 License, Version 2.0. Changes: the K-cache load and transpose path in the decode attention kernel is replaced.
+
+traces/week_conversational_k1.jsonl is derived from the Azure LLM inference trace 2023
+(AzureLLMInferenceTrace_conv.csv, github.com/Azure/AzurePublicDataset, commit 790921015d50dd6aae7f7e47f39ba0e235ad6b08),
+licensed under the Creative Commons Attribution 4.0 International License (CC-BY-4.0). Changes: kept the timestamp,
+context-token and generated-token columns, dropped rows with zero tokens, sorted by time, and wrote JSON lines.
+scripts/make_trace.py performs the derivation.
