@@ -59,6 +59,8 @@ This adds a larger KV cache to section 2: the launcher (`serving/serve_combined.
 | | Time to first token, p50 | 471.8 s | 118.6 s |
 | | Requests served | 63.4% | 96.1% |
 
+Each row combines the 8 servers of a configuration: output and goodput tokens/s are summed, the p50 rows are the median of the 8 servers' p50s, and requests served is the lowest of the 8 servers.
+
 At 0.8x both configurations queue requests; the combined configuration still serves more of them, but its median time per output token is 1.4% worse (36.2 vs 35.7 ms). One pass per load step (`results/serving-combined.csv`). The 1.0x step and full overload were not run in this pass.
 
 Quality, 1,000 paired arithmetic prompts with greedy decoding: 67.5% correct vs 67.0% for stock (difference +0.5 points, ±0.64).

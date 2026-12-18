@@ -195,6 +195,13 @@ def main(argv=None) -> int:
         info["probe_tokens"] = len(prompts.tok.encode(p, add_special_tokens=False))
         print(json.dumps(info))
         return 0
+    import resource  # open-file guard: a low limit turns requests into EMFILE errors that look like refusals
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    want = 65536 if hard == resource.RLIM_INFINITY else min(65536, hard)
+    if soft < want:
+        resource.setrlimit(resource.RLIMIT_NOFILE, (want, hard))
+    if resource.getrlimit(resource.RLIMIT_NOFILE)[0] < 65536:
+        raise SystemExit("open-file limit below 65536: raise it (ulimit -n 65536) before replaying")
     rows = asyncio.run(run(a, sched, prompts))
     rows.sort(key=lambda r: r["i"])
     with open(out / "requests.jsonl", "w") as f:
