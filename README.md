@@ -39,13 +39,13 @@ One chip, conversational load, 2,411 requests sent at a fixed rate over 20 minut
 
 Output tokens/s match because the request rate was fixed. Maximum throughput with buckets has not been measured.
 
-### 3. Buckets, a larger KV cache and a host patch: 23% to 37% more output under heavy load
+### 3. Buckets and a larger KV cache: 23% to 37% more output under heavy load
 
 This adds a second existing setting to section 2: `VLLM_NEURON_KV_GMU_BUDGET_CAP_FRACTION=0.40` (default about 0.30). It raises the KV cache from 6,029 to 8,039 blocks of 32 tokens (192,928 to 257,248 tokens).
 
 8 servers per configuration, one chip each, on the same host at the same time, conversational load at a fixed fraction of the rate stock can serve. Goodput counts output tokens from requests that met both targets: time to first token ≤ 10 s and time per output token ≤ 100 ms.
 
-| Load | | Stock | Buckets + KV 0.40 + busy0 |
+| Load | | Stock | Buckets + KV 0.40 |
 |---|---|---|---|
 | 0.4x | Output tokens/s | 3,961.5 | 3,962.9 |
 | | Goodput tokens/s | 3,961.5 | 3,962.9 |
@@ -68,7 +68,7 @@ Two earlier single-setting runs on the same machine type point the same way:
 - **Buckets alone under overload:** 22% more output tokens/s than stock at 1x (5,934.8 vs 4,875.9) and 18% more at 2x (5,640.7 vs 4,794.5), 8 servers each. Both were past capacity (at 1x about 3% of output met the targets), so this is raw output, not goodput. An earlier pass gave +21% and +16%.
 - **KV 0.40 on top of buckets, conversational load:** p99 time to first token was 0.55x, 0.10x, 0.09x and 0.51x of buckets alone at 0.4x, 0.6x, 0.7x and 0.8x load. At 0.7x and above, its p50 time per output token was worse than buckets alone.
 
-The measured combined configuration is three changes, not two: buckets, KV 0.40, and a host-side patch (`busy0`, `VLLM_SITE_SHM_BUSY_LOOP_S=0`) that stops vLLM's shared-memory busy loop. The stock servers ran without the patch. Its separate effect on throughput has not been measured yet, so the gains above belong to the three together.
+The combined servers were also started with `VLLM_SITE_SHM_BUSY_LOOP_S=0`, meant to load a host-side patch for vLLM's shared-memory busy loop. The patch was not installed on the machine and vLLM logged the variable as unknown, so it had no effect: the two configurations differ only in buckets and KV 0.40. Both ran vLLM Neuron's own shared-memory reader patch (0.2 ms spin), which it applies by default.
 
 ## Limits
 
