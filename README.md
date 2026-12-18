@@ -2,7 +2,7 @@
 
 NKI attention kernels and a vLLM Neuron serving configuration for Trainium2, with the raw measurements behind every number here.
 
-> **Status: work in progress.** These results come from one 24-hour run on a `trn2.48xlarge`. The steps below have not yet been repeated from a clean machine.
+> **Status: work in progress.** Sections 1 and 2 come from one 24-hour run on a `trn2.48xlarge`, section 3 from a second run on 2026-12-18. On 2026-12-18 the Reproduce steps below were followed as written in a fresh environment on a Trainium2 machine: the kernels simulated and compiled, the on-chip benchmark ran, and the server answered its test request.
 
 ## Results
 
@@ -39,16 +39,52 @@ One chip, conversational load, 2,411 requests sent at a fixed rate over 20 minut
 
 Output tokens/s match because the request rate was fixed. Maximum throughput with buckets has not been measured.
 
+### 3. Buckets, a larger KV cache and a host patch: 23% to 37% more output under heavy load
+
+This adds a second existing setting to section 2: `VLLM_NEURON_KV_GMU_BUDGET_CAP_FRACTION=0.40` (default about 0.30). It raises the KV cache from 6,029 to 8,039 blocks of 32 tokens (192,928 to 257,248 tokens).
+
+8 servers per configuration, one chip each, on the same host at the same time, conversational load at a fixed fraction of the rate stock can serve. Goodput counts output tokens from requests that met both targets: time to first token ≤ 10 s and time per output token ≤ 100 ms.
+
+| Load | | Stock | Buckets + KV 0.40 + busy0 |
+|---|---|---|---|
+| 0.4x | Output tokens/s | 3,961.5 | 3,962.9 |
+| | Goodput tokens/s | 3,961.5 | 3,962.9 |
+| | Time per output token, p50 | 27.0 ms | 18.0 ms |
+| 0.6x | Output tokens/s | 4,923.2 | 6,035.7 (+22.6%) |
+| | Goodput tokens/s | 111.5 | 6,035.5 |
+| | Time to first token, p50 | 226.6 s | 0.17 s |
+| | Requests served | 91.7% | 99.97% |
+| 0.8x | Output tokens/s | 4,958.6 | 6,777.0 (+36.7%) |
+| | Goodput tokens/s | 95.7 | 660.5 |
+| | Time to first token, p50 | 471.8 s | 118.6 s |
+| | Requests served | 63.4% | 96.1% |
+
+At 0.8x both configurations queue requests; the combined configuration still serves more of them, but its median time per output token is 1.4% worse (36.2 vs 35.7 ms). One pass per load step (`results/serving-combined.csv`). The 1.0x step and full overload were not run in this pass.
+
+Quality, 1,000 paired arithmetic prompts with greedy decoding: 67.5% correct vs 67.0% for stock (difference +0.5 points, ±0.64).
+
+Two earlier single-setting runs on the same machine type point the same way:
+
+- **Buckets alone under overload:** 22% more output tokens/s than stock at 1x (5,934.8 vs 4,875.9) and 18% more at 2x (5,640.7 vs 4,794.5), 8 servers each. Both were past capacity (at 1x about 3% of output met the targets), so this is raw output, not goodput. An earlier pass gave +21% and +16%.
+- **KV 0.40 on top of buckets, conversational load:** p99 time to first token was 0.55x, 0.10x, 0.09x and 0.51x of buckets alone at 0.4x, 0.6x, 0.7x and 0.8x load. At 0.7x and above, its p50 time per output token was worse than buckets alone.
+
+The measured combined configuration is three changes, not two: buckets, KV 0.40, and a host-side patch (`busy0`, `VLLM_SITE_SHM_BUSY_LOOP_S=0`) that stops vLLM's shared-memory busy loop. The stock servers ran without the patch. Its separate effect on throughput has not been measured yet, so the gains above belong to the three together.
+
 ## Limits
 
 - **The kernel gains do not reach serving yet.** In full-model serving (`results/serving-kernels.csv`, 4 runs each, conversational load), the FP8 attention kernel raised median time per output token from 28.05 ms (stock attention, FP8 KV cache) to 36.70 ms, +31%. On the short-prompt high-rate load it was +1.5% (302.6 to 307.1 ms). The stock FP8 KV cache itself was 2% slower than BF16 on the conversational load (28.05 vs 27.50 ms) and 2.2x slower under overload (302.6 vs 140.4 ms), while its p99 time to first token on the conversational load was lower (0.50 vs 6.35 s). Most requests had under 2048 tokens of context, outside the range where these kernels win.
-- **No gain under overload.** On a short-prompt, high-rate load, both configurations were saturated and performed the same.
-- **Shared host.** Up to 16 servers shared one host CPU, which added noise to the serving runs.
+- **Short-prompt overload.** On a short-prompt, high-rate load, stock and buckets were both saturated and performed the same. The overload gain in section 3 is on the conversational load.
+- **The host CPU is shared.** 16 servers share one host's 192 vCPUs. During the section 3 runs the host was 80% to 87% busy, with a 1-minute load average of 203 to 237. This is a limit on all 16 chips at once and adds noise to every serving run.
 - **The request trace is not included yet,** so the serving table can't be reproduced exactly from this repository.
 
 ## Reproduce
 
 Tested versions: Neuron SDK 2.34.0, vLLM 0.32.0, vLLM Neuron 0.32.0.1.3.0, NKI 0.8.0, neuronx-cc 2.29.16866.0.
+
+```bash
+git clone https://github.com/magni-hq/trainium2-inference
+cd trainium2-inference
+```
 
 ### Summarize the published data (any machine)
 
@@ -61,6 +97,7 @@ python3 scripts/summarize_microbench.py
 The stock baseline is the `nkilib` that ships in the vLLM Neuron environment of the Neuron Deep Learning AMI.
 
 ```bash
+command -v uv || { curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"; }
 uv venv -p 3.12 venv
 uv pip install --python venv/bin/python --index-strategy unsafe-best-match \
   --extra-index-url https://pip.repos.neuron.amazonaws.com \
@@ -84,9 +121,17 @@ Run `nki_bench.py` from an environment that has the Neuron runtime's Python bind
 
 ### Serve
 
+From the repository root, in the AMI's vLLM Neuron environment. This starts the baseline server, waits until it is ready, sends one request and stops it. `serving/serve_buckets.sh` starts the configuration with decode context-length buckets the same way.
+
 ```bash
-serving/serve_stock.sh        # baseline
-serving/serve_buckets.sh      # with decode context-length buckets
+cd ..
+source /opt/aws_neuronx_venv_pytorch_inference_vllm_0_32_0_1_3_0/bin/activate
+serving/serve_stock.sh > serve.log 2>&1 &
+SERVER=$!
+until curl -sf localhost:8000/health > /dev/null; do kill -0 $SERVER || { tail serve.log; exit 1; }; sleep 10; done
+curl -s localhost:8000/v1/completions -H 'Content-Type: application/json' \
+  -d '{"model": "Qwen/Qwen3-8B", "prompt": "The capital of France is", "max_tokens": 16}'
+kill $SERVER
 ```
 
 The first start compiles the model and can take a long time. Start times with cached compiled files depend on how many servers start at once on the same host; they are not published as rows yet.
@@ -100,6 +145,7 @@ The first start compiles the model and can take a long time. Start times with ca
 | `serving/` | Server launch scripts |
 | `results/microbench/` | All 1,581 on-chip kernel measurements, including kernels not yet published here |
 | `results/serving.csv` | Every stock and bucketed serving run |
+| `results/serving-combined.csv` | Section 3: stock against buckets + KV 0.40, per load step |
 | `results/serving-kernels.csv` | Serving runs with the FP8 attention kernel and its stock FP8 and BF16 baselines |
 
 ## License
