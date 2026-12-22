@@ -1,0 +1,301 @@
+chips_busy,prompts,concurrency,round,chip,config,output_tokens_per_s,mean_acceptance_length
+12,chat,1,1,0,stock,102.5,
+12,chat,4,1,0,stock,326.1,
+12,chat,16,1,0,stock,768.6,
+12,900-token summary,4,1,0,stock,323.8,
+12,900-token summary,16,1,0,stock,720.2,
+12,3000-token summary,4,1,0,stock,278.5,
+12,3000-token summary,16,1,0,stock,515.1,
+12,chat,1,1,1,buckets,108.0,
+12,chat,4,1,1,buckets,378.6,
+12,chat,16,1,1,buckets,1167.6,
+12,900-token summary,4,1,1,buckets,373.7,
+12,900-token summary,16,1,1,buckets,1038.4,
+12,3000-token summary,4,1,1,buckets,298.0,
+12,3000-token summary,16,1,1,buckets,596.3,
+12,chat,1,1,10,EAGLE-3 k4,81.5,1.8374
+12,chat,4,1,10,EAGLE-3 k4,317.0,1.8368
+12,chat,16,1,10,EAGLE-3 k4,825.9,1.8448
+12,900-token summary,4,1,10,EAGLE-3 k4,286.5,1.776
+12,900-token summary,16,1,10,EAGLE-3 k4,716.9,1.7478
+12,3000-token summary,4,1,10,EAGLE-3 k4,257.5,1.7016
+12,3000-token summary,16,1,10,EAGLE-3 k4,504.0,1.7173
+12,chat,1,1,12,DFlash,194.9,2.7371
+12,chat,4,1,12,DFlash,469.3,2.9299
+12,chat,16,1,12,DFlash,743.7,2.9126
+12,900-token summary,4,1,12,DFlash,381.9,2.4848
+12,900-token summary,16,1,12,DFlash,563.0,2.3256
+12,3000-token summary,4,1,12,DFlash,301.1,2.2122
+12,3000-token summary,16,1,12,DFlash,424.4,2.2546
+12,chat,1,1,2,EAGLE-3 k4,80.0,1.8374
+12,chat,4,1,2,EAGLE-3 k4,305.6,1.8368
+12,chat,16,1,2,EAGLE-3 k4,829.6,1.8448
+12,900-token summary,4,1,2,EAGLE-3 k4,276.6,1.776
+12,900-token summary,16,1,2,EAGLE-3 k4,718.4,1.7479
+12,3000-token summary,4,1,2,EAGLE-3 k4,256.7,1.7016
+12,3000-token summary,16,1,2,EAGLE-3 k4,504.3,1.7179
+12,chat,1,1,3,EAGLE-3 k4 + buckets,70.6,1.7722
+12,chat,4,1,3,EAGLE-3 k4 + buckets,272.6,1.8271
+12,chat,16,1,3,EAGLE-3 k4 + buckets,1150.6,1.8409
+12,900-token summary,4,1,3,EAGLE-3 k4 + buckets,258.9,1.8003
+12,900-token summary,16,1,3,EAGLE-3 k4 + buckets,970.9,1.7331
+12,3000-token summary,4,1,3,EAGLE-3 k4 + buckets,235.5,1.7359
+12,3000-token summary,16,1,3,EAGLE-3 k4 + buckets,583.4,1.7209
+12,chat,1,1,4,DFlash,194.9,2.7371
+12,chat,4,1,4,DFlash,472.7,2.9299
+12,chat,16,1,4,DFlash,744.5,2.9126
+12,900-token summary,4,1,4,DFlash,381.7,2.4848
+12,900-token summary,16,1,4,DFlash,563.9,2.3256
+12,3000-token summary,4,1,4,DFlash,301.6,2.2009
+12,3000-token summary,16,1,4,DFlash,424.9,2.2538
+12,chat,1,1,5,DFlash + buckets,210.4,2.7257
+12,chat,4,1,5,DFlash + buckets,471.0,2.9284
+12,chat,16,1,5,DFlash + buckets,1052.8,2.9142
+12,900-token summary,4,1,5,DFlash + buckets,382.6,2.4579
+12,900-token summary,16,1,5,DFlash + buckets,743.5,2.3004
+12,3000-token summary,4,1,5,DFlash + buckets,293.5,2.2235
+12,3000-token summary,16,1,5,DFlash + buckets,478.1,2.2441
+12,chat,1,1,6,EAGLE-3 k2 + buckets,63.6,1.6806
+12,chat,4,1,6,EAGLE-3 k2 + buckets,256.4,1.7339
+12,chat,16,1,6,EAGLE-3 k2 + buckets,1295.7,1.7213
+12,900-token summary,4,1,6,EAGLE-3 k2 + buckets,249.0,1.6978
+12,900-token summary,16,1,6,EAGLE-3 k2 + buckets,1094.5,1.6571
+12,3000-token summary,4,1,6,EAGLE-3 k2 + buckets,243.9,1.6463
+12,3000-token summary,16,1,6,EAGLE-3 k2 + buckets,624.4,1.628
+12,chat,1,1,7,EAGLE-3 k3 + buckets,69.8,1.7817
+12,chat,4,1,7,EAGLE-3 k3 + buckets,273.9,1.8152
+12,chat,16,1,7,EAGLE-3 k3 + buckets,1278.0,1.8067
+12,900-token summary,4,1,7,EAGLE-3 k3 + buckets,254.9,1.7831
+12,900-token summary,16,1,7,EAGLE-3 k3 + buckets,1051.4,1.7228
+12,3000-token summary,4,1,7,EAGLE-3 k3 + buckets,229.2,1.6965
+12,3000-token summary,16,1,7,EAGLE-3 k3 + buckets,620.7,1.7065
+12,chat,1,1,8,stock,103.0,
+12,chat,4,1,8,stock,326.3,
+12,chat,16,1,8,stock,769.0,
+12,900-token summary,4,1,8,stock,323.5,
+12,900-token summary,16,1,8,stock,719.8,
+12,3000-token summary,4,1,8,stock,278.5,
+12,3000-token summary,16,1,8,stock,515.3,
+12,chat,1,1,9,buckets,108.7,
+12,chat,4,1,9,buckets,379.4,
+12,chat,16,1,9,buckets,1171.3,
+12,900-token summary,4,1,9,buckets,374.6,
+12,900-token summary,16,1,9,buckets,1034.9,
+12,3000-token summary,4,1,9,buckets,298.5,
+12,3000-token summary,16,1,9,buckets,599.1,
+12,chat,1,2,0,stock,102.9,
+12,chat,4,2,0,stock,326.2,
+12,chat,16,2,0,stock,768.5,
+12,900-token summary,4,2,0,stock,330.8,
+12,900-token summary,16,2,0,stock,732.4,
+12,3000-token summary,4,2,0,stock,278.8,
+12,3000-token summary,16,2,0,stock,514.9,
+12,chat,1,2,1,buckets,108.1,
+12,chat,4,2,1,buckets,376.6,
+12,chat,16,2,1,buckets,1166.8,
+12,900-token summary,4,2,1,buckets,382.6,
+12,900-token summary,16,2,1,buckets,1040.9,
+12,3000-token summary,4,2,1,buckets,297.5,
+12,3000-token summary,16,2,1,buckets,596.2,
+12,chat,1,2,10,EAGLE-3 k4,84.3,1.9163
+12,chat,4,2,10,EAGLE-3 k4,308.7,1.8368
+12,chat,16,2,10,EAGLE-3 k4,825.9,1.8448
+12,900-token summary,4,2,10,EAGLE-3 k4,299.0,1.7401
+12,900-token summary,16,2,10,EAGLE-3 k4,727.9,1.7282
+12,3000-token summary,4,2,10,EAGLE-3 k4,257.9,1.7105
+12,3000-token summary,16,2,10,EAGLE-3 k4,507.0,1.757
+12,chat,1,2,12,DFlash,212.0,2.9673
+12,chat,4,2,12,DFlash,456.4,2.9299
+12,chat,16,2,12,DFlash,742.2,2.9126
+12,900-token summary,4,2,12,DFlash,349.3,2.1668
+12,900-token summary,16,2,12,DFlash,562.5,2.2477
+12,3000-token summary,4,2,12,DFlash,294.0,2.172
+12,3000-token summary,16,2,12,DFlash,412.7,2.179
+12,chat,1,2,2,EAGLE-3 k4,81.3,1.9163
+12,chat,4,2,2,EAGLE-3 k4,300.3,1.8368
+12,chat,16,2,2,EAGLE-3 k4,826.2,1.8448
+12,900-token summary,4,2,2,EAGLE-3 k4,291.3,1.7374
+12,900-token summary,16,2,2,EAGLE-3 k4,726.8,1.7291
+12,3000-token summary,4,2,2,EAGLE-3 k4,258.2,1.7105
+12,3000-token summary,16,2,2,EAGLE-3 k4,507.5,1.7599
+12,chat,1,2,3,EAGLE-3 k4 + buckets,76.1,1.911
+12,chat,4,2,3,EAGLE-3 k4 + buckets,264.4,1.8268
+12,chat,16,2,3,EAGLE-3 k4 + buckets,1149.8,1.8431
+12,900-token summary,4,2,3,EAGLE-3 k4 + buckets,270.5,1.7417
+12,900-token summary,16,2,3,EAGLE-3 k4 + buckets,994.0,1.7193
+12,3000-token summary,4,2,3,EAGLE-3 k4 + buckets,227.8,1.717
+12,3000-token summary,16,2,3,EAGLE-3 k4 + buckets,583.8,1.737
+12,chat,1,2,4,DFlash,212.4,2.9673
+12,chat,4,2,4,DFlash,459.8,2.9116
+12,chat,16,2,4,DFlash,744.5,2.9126
+12,900-token summary,4,2,4,DFlash,350.3,2.1668
+12,900-token summary,16,2,4,DFlash,561.9,2.245
+12,3000-token summary,4,2,4,DFlash,295.6,2.1725
+12,3000-token summary,16,2,4,DFlash,413.5,2.1797
+12,chat,1,2,5,DFlash + buckets,233.4,3.0714
+12,chat,4,2,5,DFlash + buckets,454.2,2.9361
+12,chat,16,2,5,DFlash + buckets,1052.1,2.915
+12,900-token summary,4,2,5,DFlash + buckets,346.2,2.1683
+12,900-token summary,16,2,5,DFlash + buckets,741.3,2.234
+12,3000-token summary,4,2,5,DFlash + buckets,280.9,2.2399
+12,3000-token summary,16,2,5,DFlash + buckets,469.4,2.1668
+12,chat,1,2,6,EAGLE-3 k2 + buckets,69.7,1.7648
+12,chat,4,2,6,EAGLE-3 k2 + buckets,260.2,1.7339
+12,chat,16,2,6,EAGLE-3 k2 + buckets,1301.7,1.7214
+12,900-token summary,4,2,6,EAGLE-3 k2 + buckets,257.5,1.6544
+12,900-token summary,16,2,6,EAGLE-3 k2 + buckets,1131.6,1.644
+12,3000-token summary,4,2,6,EAGLE-3 k2 + buckets,227.0,1.6217
+12,3000-token summary,16,2,6,EAGLE-3 k2 + buckets,630.6,1.6503
+12,chat,1,2,7,EAGLE-3 k3 + buckets,71.3,1.8753
+12,chat,4,2,7,EAGLE-3 k3 + buckets,260.0,1.8184
+12,chat,16,2,7,EAGLE-3 k3 + buckets,1262.8,1.8067
+12,900-token summary,4,2,7,EAGLE-3 k3 + buckets,255.5,1.7108
+12,900-token summary,16,2,7,EAGLE-3 k3 + buckets,1104.0,1.7066
+12,3000-token summary,4,2,7,EAGLE-3 k3 + buckets,225.6,1.6998
+12,3000-token summary,16,2,7,EAGLE-3 k3 + buckets,621.3,1.7283
+12,chat,1,2,8,stock,102.9,
+12,chat,4,2,8,stock,326.3,
+12,chat,16,2,8,stock,769.4,
+12,900-token summary,4,2,8,stock,330.8,
+12,900-token summary,16,2,8,stock,732.6,
+12,3000-token summary,4,2,8,stock,278.6,
+12,3000-token summary,16,2,8,stock,512.6,
+12,chat,1,2,9,buckets,108.6,
+12,chat,4,2,9,buckets,378.0,
+12,chat,16,2,9,buckets,1166.8,
+12,900-token summary,4,2,9,buckets,384.0,
+12,900-token summary,16,2,9,buckets,1041.1,
+12,3000-token summary,4,2,9,buckets,298.0,
+12,3000-token summary,16,2,9,buckets,598.1,
+12,chat,1,3,0,stock,102.8,
+12,chat,4,3,0,stock,326.6,
+12,chat,16,3,0,stock,767.2,
+12,900-token summary,4,3,0,stock,331.7,
+12,900-token summary,16,3,0,stock,729.2,
+12,3000-token summary,4,3,0,stock,278.5,
+12,3000-token summary,16,3,0,stock,516.0,
+12,chat,1,3,1,buckets,107.6,
+12,chat,4,3,1,buckets,376.7,
+12,chat,16,3,1,buckets,1164.3,
+12,900-token summary,4,3,1,buckets,386.9,
+12,900-token summary,16,3,1,buckets,1041.8,
+12,3000-token summary,4,3,1,buckets,297.6,
+12,3000-token summary,16,3,1,buckets,597.0,
+12,chat,1,3,10,EAGLE-3 k4,83.7,1.8643
+12,chat,4,3,10,EAGLE-3 k4,308.0,1.8374
+12,chat,16,3,10,EAGLE-3 k4,825.2,1.8448
+12,900-token summary,4,3,10,EAGLE-3 k4,301.5,1.7283
+12,900-token summary,16,3,10,EAGLE-3 k4,720.3,1.7386
+12,3000-token summary,4,3,10,EAGLE-3 k4,260.4,1.7435
+12,3000-token summary,16,3,10,EAGLE-3 k4,505.4,1.7468
+12,chat,1,3,12,DFlash,221.0,3.106
+12,chat,4,3,12,DFlash,455.7,2.9299
+12,chat,16,3,12,DFlash,744.8,2.9126
+12,900-token summary,4,3,12,DFlash,355.9,2.1708
+12,900-token summary,16,3,12,DFlash,548.6,2.1869
+12,3000-token summary,4,3,12,DFlash,298.8,2.2122
+12,3000-token summary,16,3,12,DFlash,410.1,2.1629
+12,chat,1,3,2,EAGLE-3 k4,79.7,1.8643
+12,chat,4,3,2,EAGLE-3 k4,299.9,1.8368
+12,chat,16,3,2,EAGLE-3 k4,826.9,1.8448
+12,900-token summary,4,3,2,EAGLE-3 k4,289.5,1.7283
+12,900-token summary,16,3,2,EAGLE-3 k4,724.9,1.7425
+12,3000-token summary,4,3,2,EAGLE-3 k4,260.4,1.7405
+12,3000-token summary,16,3,2,EAGLE-3 k4,505.7,1.7468
+12,chat,1,3,3,EAGLE-3 k4 + buckets,74.6,1.8747
+12,chat,4,3,3,EAGLE-3 k4 + buckets,271.8,1.8268
+12,chat,16,3,3,EAGLE-3 k4 + buckets,1157.6,1.8421
+12,900-token summary,4,3,3,EAGLE-3 k4 + buckets,262.5,1.6898
+12,900-token summary,16,3,3,EAGLE-3 k4 + buckets,987.5,1.7298
+12,3000-token summary,4,3,3,EAGLE-3 k4 + buckets,223.2,1.7198
+12,3000-token summary,16,3,3,EAGLE-3 k4 + buckets,580.7,1.7459
+12,chat,1,3,4,DFlash,220.7,3.106
+12,chat,4,3,4,DFlash,471.4,2.9116
+12,chat,16,3,4,DFlash,744.9,2.9126
+12,900-token summary,4,3,4,DFlash,361.2,2.1783
+12,900-token summary,16,3,4,DFlash,547.6,2.1859
+12,3000-token summary,4,3,4,DFlash,303.0,2.2451
+12,3000-token summary,16,3,4,DFlash,411.2,2.168
+12,chat,1,3,5,DFlash + buckets,234.0,3.0282
+12,chat,4,3,5,DFlash + buckets,459.7,2.9361
+12,chat,16,3,5,DFlash + buckets,1054.4,2.915
+12,900-token summary,4,3,5,DFlash + buckets,351.1,2.1904
+12,900-token summary,16,3,5,DFlash + buckets,736.0,2.1847
+12,3000-token summary,4,3,5,DFlash + buckets,275.1,2.2398
+12,3000-token summary,16,3,5,DFlash + buckets,467.4,2.18
+12,chat,1,3,6,EAGLE-3 k2 + buckets,70.2,1.7455
+12,chat,4,3,6,EAGLE-3 k2 + buckets,255.7,1.7339
+12,chat,16,3,6,EAGLE-3 k2 + buckets,1302.3,1.7214
+12,900-token summary,4,3,6,EAGLE-3 k2 + buckets,243.9,1.6257
+12,900-token summary,16,3,6,EAGLE-3 k2 + buckets,1096.4,1.6512
+12,3000-token summary,4,3,6,EAGLE-3 k2 + buckets,230.6,1.6663
+12,3000-token summary,16,3,6,EAGLE-3 k2 + buckets,620.9,1.6406
+12,chat,1,3,7,EAGLE-3 k3 + buckets,71.8,1.83
+12,chat,4,3,7,EAGLE-3 k3 + buckets,260.0,1.8184
+12,chat,16,3,7,EAGLE-3 k3 + buckets,1275.9,1.8067
+12,900-token summary,4,3,7,EAGLE-3 k3 + buckets,251.5,1.6915
+12,900-token summary,16,3,7,EAGLE-3 k3 + buckets,1080.1,1.7137
+12,3000-token summary,4,3,7,EAGLE-3 k3 + buckets,227.8,1.7301
+12,3000-token summary,16,3,7,EAGLE-3 k3 + buckets,616.3,1.7185
+12,chat,1,3,8,stock,103.0,
+12,chat,4,3,8,stock,326.7,
+12,chat,16,3,8,stock,769.5,
+12,900-token summary,4,3,8,stock,331.9,
+12,900-token summary,16,3,8,stock,730.0,
+12,3000-token summary,4,3,8,stock,278.4,
+12,3000-token summary,16,3,8,stock,509.9,
+12,chat,1,3,9,buckets,109.3,
+12,chat,4,3,9,buckets,381.3,
+12,chat,16,3,9,buckets,1172.4,
+12,900-token summary,4,3,9,buckets,389.3,
+12,900-token summary,16,3,9,buckets,1044.1,
+12,3000-token summary,4,3,9,buckets,298.8,
+12,3000-token summary,16,3,9,buckets,598.1,
+1,chat,16,1,0,stock,777.6,
+1,900-token summary,16,1,0,stock,727.0,
+1,chat,16,1,1,buckets,1192.9,
+1,900-token summary,16,1,1,buckets,1054.2,
+1,chat,16,1,3,EAGLE-3 k4 + buckets,1197.3,1.8409
+1,900-token summary,16,1,3,EAGLE-3 k4 + buckets,992.0,1.7365
+1,chat,16,1,5,DFlash + buckets,1072.1,2.915
+1,900-token summary,16,1,5,DFlash + buckets,755.6,2.3005
+1,chat,16,2,0,stock,777.3,
+1,900-token summary,16,2,0,stock,739.4,
+1,chat,16,2,1,buckets,1191.8,
+1,900-token summary,16,2,1,buckets,1059.5,
+1,chat,16,2,3,EAGLE-3 k4 + buckets,1201.2,1.8409
+1,900-token summary,16,2,3,EAGLE-3 k4 + buckets,1016.0,1.722
+1,chat,16,2,5,DFlash + buckets,1072.0,2.915
+1,900-token summary,16,2,5,DFlash + buckets,755.3,2.238
+1,chat,1,1,0,stock,103.7,
+1,chat,4,1,0,stock,328.3,
+1,chat,1,1,1,buckets,110.4,
+1,chat,4,1,1,buckets,384.3,
+1,chat,1,1,2,EAGLE-3 k4,107.9,1.8374
+1,chat,4,1,2,EAGLE-3 k4,384.5,1.8374
+1,chat,1,1,5,DFlash + buckets,216.4,2.7257
+1,chat,4,1,5,DFlash + buckets,554.7,2.9284
+1,chat,1,1,6,EAGLE-3 k2 + buckets,92.5,1.6806
+1,chat,4,1,6,EAGLE-3 k2 + buckets,335.1,1.7339
+1,chat,1,2,0,stock,103.8,
+1,chat,4,2,0,stock,327.9,
+1,chat,1,2,1,buckets,110.5,
+1,chat,4,2,1,buckets,384.3,
+1,chat,1,2,2,EAGLE-3 k4,111.7,1.9163
+1,chat,4,2,2,EAGLE-3 k4,386.3,1.8368
+1,chat,1,2,5,DFlash + buckets,242.6,3.0714
+1,chat,4,2,5,DFlash + buckets,556.3,2.9361
+1,chat,1,2,6,EAGLE-3 k2 + buckets,96.9,1.7648
+1,chat,4,2,6,EAGLE-3 k2 + buckets,335.3,1.7339
+1,chat,1,3,0,stock,103.8,
+1,chat,4,3,0,stock,328.4,
+1,chat,1,3,2,EAGLE-3 k4,109.3,1.8643
+1,chat,4,3,2,EAGLE-3 k4,388.1,1.8374
+1,chat,1,3,6,EAGLE-3 k2 + buckets,96.3,1.7455
+1,chat,4,3,6,EAGLE-3 k2 + buckets,334.7,1.7339
+1,chat,1,4,0,stock,103.7,
+1,chat,4,4,0,stock,328.4,
+1,chat,1,4,2,EAGLE-3 k4,107.8,1.8374
+1,chat,4,4,2,EAGLE-3 k4,387.4,1.8368
+1,chat,1,4,6,EAGLE-3 k2 + buckets,92.3,1.6806
+1,chat,4,4,6,EAGLE-3 k2 + buckets,336.3,1.7339

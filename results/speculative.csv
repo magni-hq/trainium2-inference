@@ -1,0 +1,21 @@
+prompts,concurrency,round,config,output_tokens_per_s,mean_acceptance_length
+chat,1,1,no draft,103.1,
+chat,16,1,no draft,781.2,
+chat,1,1,EAGLE-3 k4,110.8,1.9047
+chat,16,1,EAGLE-3 k4,889.5,1.9361
+chat,1,2,EAGLE-3 k4,111.2,1.9047
+chat,16,2,EAGLE-3 k4,889.4,1.9361
+chat,1,2,no draft,103.2,
+chat,16,2,no draft,781.1,
+chat,1,3,EAGLE-3 k4,110.8,1.9047
+chat,16,3,EAGLE-3 k4,889.1,1.9361
+chat,1,3,no draft,103.2,
+chat,16,3,no draft,781.6,
+document,4,1,no draft,308.9,
+document,4,1,EAGLE-3 k4,313.6,1.8392
+document,4,2,EAGLE-3 k4,300.6,1.6305
+document,4,2,no draft,309.0,
+document,4,3,EAGLE-3 k4,316.9,1.6728
+document,4,3,no draft,307.7,
+document,4,4,no draft,306.1,
+document,4,4,EAGLE-3 k4,248.1,1.7119
